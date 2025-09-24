@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Portal Page</title>
+<style>
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #81a8e2;
+  color: #333;
+}
+
+/* Notification Banner */
+.banner {
+  background: #5ed7e7;
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-weight: 500;
+  width: 80%;
+  max-width: 500px;
+  transition: top 0.6s ease-in-out;
+}
+.banner.show {
+  top: 20px;
+}
+.banner .close-btn {
+  float: right;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* FAQ Section */
+.faq {
+  margin-top: 100px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.faq h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+.faq-item {
+  background: #d2e47e;
+  margin: 10px 0;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(188, 239, 101, 0.1);
+  transition: all 0.3s ease;
+}
+.faq-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(126, 223, 94, 0.15);
+}
+.faq-header {
+  cursor: pointer;
+  font-weight: bold;
+  position: relative;
+  padding-right: 20px;
+}
+.faq-header::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+.faq-header.active::after {
+  content: "-";
+  transform: rotate(180deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.faq-answer.show {
+  max-height: 200px;
+  opacity: 1;
+}
+
+/* Image Slider */
+.image-slider {
+  margin-top: 40px;
+  background: #d2e47e;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.slider-container {
+  position: relative;
+  width: 300px;
+  overflow: hidden;
+  margin: auto;
+}
+.slider-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+.slider-track img {
+  width: 300px;
+  height: 200px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(51,51,51,0.7);
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+.slider-btn:hover {
+  background: rgba(51,51,51,0.9);
+}
+.prev-btn { left: 5px; }
+.next-btn { right: 5px; }
+</style>
+</head>
+<body>
+
+<!-- Notification Banner -->
+<div class="banner" id="notificationBanner">
+  Welcome to the Interactive Portal! Enjoy exploring the features.
+  <span class="close-btn" id="closeBanner">&times;</span>
+</div>
+
+<!-- Image Slider Section -->
+<div class="image-slider">
+  <h2 style="text-align: center;">Image Gallery</h2>
+  <div class="slider-container">
+    <button class="slider-btn prev-btn">&#10094;</button>
+    <div class="slider-track" id="sliderTrack">
+      <img src="/prac-4/IMG/brownie.jpg" alt="Image 1">
+      <img src="/prac-4/IMG/cake2.jpg" alt="Image 2">
+      <img src="/prac-4/IMG/home7.jpg" alt="Image 3">
+      <img src="/prac-4/IMG/burger2.jpg" alt="Image 3">
+    </div>
+    <button class="slider-btn next-btn">&#10095;</button>
+  </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <div class="faq-header">What is this portal for?</div>
+    <div class="faq-answer">This portal provides interactive features and dynamic content to enhance usability.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-header">How does the image slider work?</div>
+    <div class="faq-answer">Click the left/right arrows to navigate through the gallery. It loops endlessly.</div>
+  </div>
+</div>
+
+<script>
+// Show Notification Banner on Load
+window.addEventListener('load', () => {
+  const banner = document.getElementById("notificationBanner");
+  const closeBtn = document.getElementById("closeBanner");
+
+  setTimeout(() => { banner.classList.add("show"); }, 500);
+
+  closeBtn.addEventListener("click", () => {
+    banner.classList.remove("show");
+  });
+
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    banner.classList.remove("show");
+  }, 5000);
+});
+
+// Toggle FAQ Answers
+const faqHeaders = document.querySelectorAll(".faq-header");
+faqHeaders.forEach(header => {
+  header.addEventListener("click", () => {
+    header.classList.toggle("active");
+    const answer = header.nextElementSibling;
+    answer.classList.toggle("show");
+  });
+});
+
+// Image Slider Logic (Carousel)
+const track = document.getElementById("sliderTrack");
+const prevBtn = document.querySelector(".prev-btn");
+const nextBtn = document.querySelector(".next-btn");
+
+let currentIndex = 0;
+const images = track.children.length;
+const imageWidth = 300; // exact width of one image
+
+function updateSlider() {
+  track.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
+}
+
+nextBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % images;
+  updateSlider();
+});
+
+prevBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex - 1 + images) % images;
+  updateSlider();
+});
+</script>
+
+</body>
+</html>
